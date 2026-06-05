@@ -1,0 +1,86 @@
+# EngageIQ Configuration File
+# Edit any value here without touching Python code
+# Restart the app after changes
+
+# ----------------------------
+# Data Collection Settings
+# ----------------------------
+sources:
+  - github
+  - hn
+
+records_per_source: 4000        # records to collect from each source (GitHub, Reddit(no api access), HN)
+min_records_total: 10000        # minimum total records required
+domains:
+  - Machine Learning
+  - DevOps/K8s
+  - Trending Open-Source
+  - Developer Tools
+  - Cybersecurity
+  - Frontend (React/Web)
+  - B2B SaaS
+  - Blockchain
+  - Python Data Eng
+  - GameDev (C++)
+  - AI Research
+  - Embedded Systems (C/RTOS)
+  - Cloud APIs
+  - Mobile Dev (iOS/Flutter)
+  - Beginner Coding
+
+# ----------------------------
+# Pipeline Settings
+# ----------------------------
+dedup_threshold: 0.8            # MinHash similarity threshold (0-1). Higher = less aggressive dedup
+embedding_model: all-MiniLM-L6-v2  # Sentence-BERT model to use
+max_body_chars: 200             # max characters to take from body text for embedding
+top_k_candidates: 50            # number of candidates to retrieve before re-ranking
+minhash_num_perm: 128           # number of permutations for MinHash (higher = more accurate)
+
+# ----------------------------
+# Scoring Weights
+# Each combination of goal + engagement style has its own weights
+# All 4 weights must add up to 1.0
+# Format: goal__engagement: [relevance, community, visibility, effort]
+# ----------------------------
+scoring_weights:
+  portfolio__contribute:  [0.30, 0.20, 0.30, 0.20]
+  portfolio__read:        [0.35, 0.15, 0.25, 0.25]
+  portfolio__discuss:     [0.30, 0.25, 0.25, 0.20]
+  portfolio__observe:     [0.35, 0.15, 0.30, 0.20]
+  learn__contribute:      [0.40, 0.20, 0.15, 0.25]
+  learn__read:            [0.50, 0.10, 0.10, 0.30]
+  learn__discuss:         [0.40, 0.25, 0.15, 0.20]
+  learn__observe:         [0.45, 0.15, 0.15, 0.25]
+  community__contribute:  [0.30, 0.35, 0.20, 0.15]
+  community__read:        [0.35, 0.30, 0.15, 0.20]
+  community__discuss:     [0.25, 0.45, 0.15, 0.15]
+  community__observe:     [0.35, 0.35, 0.15, 0.15]
+  trends__contribute:     [0.35, 0.25, 0.25, 0.15]
+  trends__read:           [0.40, 0.20, 0.25, 0.15]
+  trends__discuss:        [0.35, 0.30, 0.20, 0.15]
+  trends__observe:        [0.45, 0.20, 0.25, 0.10]
+
+# ----------------------------
+# RL Feedback Settings
+# ----------------------------
+rl_engage_reward: 1.0           # reward signal for clicking Engage
+rl_skip_reward: -0.5            # reward signal for clicking Skip
+rl_bookmark_reward: 0.5         # reward signal for clicking Bookmark
+rl_learning_rate: 0.1           # how fast the RL loop adjusts weights
+rl_min_feedback_rounds: 50      # minimum rounds before we report improvement
+
+# ----------------------------
+# Export Settings
+# ----------------------------
+export_top_n: 10                # number of top opportunities in the PDF brief
+pdf_font: Arial                 # font for PDF generation
+
+# ----------------------------
+# API Settings (keys go in .env file, not here)
+# ----------------------------
+github_max_repos_per_domain: 15
+github_max_items_per_repo: 80
+reddit_max_posts_per_subreddit: 100
+hn_max_stories: 2000
+request_delay_seconds: 1.0      # delay between API calls to avoid rate limiting
